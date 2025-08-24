@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const { User } = require("samurai02db");
+const { User } = require("samurai03db");
 
 async function authenticateToken(req, res, next) {
   const authHeader = req.headers["authorization"];

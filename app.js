@@ -1,5 +1,5 @@
 require("dotenv").config();
-const { sequelize } = require("samurai02db");
+const { sequelize } = require("samurai03db");
 var express = require("express");
 var path = require("path");
 var cookieParser = require("cookie-parser");

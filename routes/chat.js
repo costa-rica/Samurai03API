@@ -1,6 +1,8 @@
 var express = require("express");
 var router = express.Router();
 const { getRagContext } = require("../modules/chat");
+const fs = require("fs");
+const path = require("path");
 
 /* GET users listing. */
 router.get("/test", function (req, res, next) {
@@ -101,6 +103,24 @@ router.get("/request-available-models", async (req, res) => {
       .status(500)
       .json({ error: "Failed to fetch models", details: err.message });
   }
+});
+
+router.post("/receive-response", async (req, res) => {
+  const { responseMessage } = req.body;
+
+  console.log("- in POST /receive-response");
+  console.log("responseMessage: ", responseMessage);
+  // write responseMessage to a text file in the PATH_TO_PROJECT_RESOURCES directory
+  const targetDir = process.env.PATH_TO_PROJECT_RESOURCES;
+  if (!targetDir) {
+    return res.status(500).json({
+      ok: false,
+      error: "PATH_TO_PROJECT_RESOURCES env var is not set.",
+    });
+  }
+  const destPath = path.join(targetDir, "response.txt");
+  fs.writeFileSync(destPath, responseMessage);
+  return res.json({ message: "Response received" });
 });
 
 module.exports = router;

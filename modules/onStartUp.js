@@ -1,4 +1,4 @@
-const { User } = require("samurai02db");
+const { User } = require("samurai03db");
 
 const bcrypt = require("bcrypt");
 const fs = require("fs");
@@ -48,7 +48,11 @@ async function onStartUpCreateEnvUsers() {
 
 function verifyCheckDirectoryExists() {
   // add directory paths to check (and create if they don't exist)
-  const pathsToCheck = [process.env.PATH_DATABASE];
+  const pathsToCheck = [
+    process.env.PATH_DATABASE,
+    process.env.PATH_TO_PROJECT_RESOURCES,
+    process.env.PATH_TO_USER_CONTEXT_DATA,
+  ];
 
   pathsToCheck.forEach((dirPath) => {
     if (!fs.existsSync(dirPath)) {

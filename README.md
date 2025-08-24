@@ -8,13 +8,13 @@
 $ git clone https://github.com/nickrodriguez/Samurai01API.git
 ```
 
-### Step 2: Clone Samurai02Db
+### Step 2: Clone Samurai03Db
 
 ```bash
-$ git clone https://github.com/nickrodriguez/Samurai02Db.git
+$ git clone https://github.com/nickrodriguez/Samurai03Db.git
 ```
 
-- place the Samurai02Db folder in the same directory as the Samurai01API folder.
+- place the Samurai03Db folder in the same directory as the Samurai01API folder.
 
 ### Step 3: Install dependencies
 
@@ -25,10 +25,10 @@ $ npm install
 ### Step 4: Set up environment variables
 
 ```env
-APP_NAME=Samurai02
-JWT_SECRET=Samurai02_SECRET
-NAME_DB=samurai02.db
-PATH_DATABASE=/Users/nick/Documents/_databases/Samurai02/
+APP_NAME=Samurai03
+JWT_SECRET=Samurai03_SECRET
+NAME_DB=samurai03.db
+PATH_DATABASE=/Users/nick/Documents/_databases/Samurai03/
 ADMIN_EMAIL_CREATE_ON_STARTUP=["nrodrig1@gmail.com"]
 ```
 

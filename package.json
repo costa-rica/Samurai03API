@@ -1,5 +1,5 @@
 {
-  "name": "samurai02api",
+  "name": "samurai03api",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -17,7 +17,7 @@
     "morgan": "~1.9.1",
     "multer": "^2.0.2",
     "npm": "^10.9.3",
-    "samurai02db": "file:../Samurai02Db",
+    "samurai03db": "file:../Samurai03Db",
     "sequelize": "^6.37.7",
     "sqlite3": "^5.1.7",
     "start": "^5.1.0"
