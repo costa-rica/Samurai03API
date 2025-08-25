@@ -17,6 +17,7 @@
     "morgan": "~1.9.1",
     "multer": "^2.0.2",
     "npm": "^10.9.3",
+    "papaparse": "^5.5.3",
     "samurai03db": "file:../Samurai03Db",
     "sequelize": "^6.37.7",
     "sqlite3": "^5.1.7",
