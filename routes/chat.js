@@ -33,9 +33,27 @@ router.post("/receive-response", async (req, res) => {
       error: "PATH_TO_PROJECT_RESOURCES env var is not set.",
     });
   }
+
+  const newMessage = await Message.create({
+    conversationId: conversationId,
+    content: responseMessage,
+    role: "samurai",
+  });
+
+  const conversationMessagesArray = await Message.findAll({
+    where: { conversationId },
+    attributes: ["role", "content"],
+  });
+
+  const endpointResponse = {
+    message: "Response received",
+    conversationId,
+    messageHistoryArray: conversationMessagesArray,
+  };
+
   const destPath = path.join(targetDir, "response.txt");
   fs.writeFileSync(destPath, responseMessage);
-  return res.json({ message: "Response received" });
+  return res.json(endpointResponse);
 });
 
 // POST /chat/langflow --> sends chat to Langflow
@@ -44,7 +62,7 @@ router.post("/langflow", authenticateToken, async (req, res) => {
 
   console.log("- in POST /chat/langflow");
 
-  console.log(JSON.stringify(req.body, null, 2));
+  // console.log(JSON.stringify(req.body, null, 2));
   const user = req.user;
   let contractUserConversation;
   conversationId = await getConversationId(conversationId, user);
@@ -92,19 +110,6 @@ router.post("/langflow", authenticateToken, async (req, res) => {
       };
     }
   );
-  console.log(JSON.stringify(userContextDataFilesArrayJson, null, 2));
-  // const userContextDataFilesArrayJson = userContextDataFilesArray.map(
-  //   (file) => {
-  //     const filePath = path.join(file.pathToFile);
-  //     const fileContent = fs.readFileSync(filePath, "utf8");
-  //     // console.log(fileContent);
-  //     return {
-  //       "description of user data content": file.filename.split(".")[0],
-  //       content: fileContent,
-  //     };
-  //   }
-  // );
-
   // console.log(JSON.stringify(userContextDataFilesArrayJson, null, 2));
 
   const conversationMessagesArray = await Message.findAll({
@@ -119,20 +124,18 @@ router.post("/langflow", authenticateToken, async (req, res) => {
     // userContext: "The user sleeps on average 5 hours a day.",
   };
 
+  console.log("----- Begin data for Langflow -----");
   console.log(JSON.stringify(bodyForLangflow, null, 2));
+  console.log("----- End data for Langflow -----");
 
-  // Send fetch request to Langflow http://localhost:7860/api/v1/webhook/5c521780-c453-4f00-82f7-7b86e0641288
-  const response = await fetch(
-    // "http://localhost:7860/api/v1/webhook/5c521780-c453-4f00-82f7-7b86e0641288",
-    `${process.env.URL_LANGFLOW_WEBHOOK}`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(bodyForLangflow),
-    }
-  );
+  // Send fetch request to Langflow webhook
+  const response = await fetch(`${process.env.URL_LANGFLOW_WEBHOOK}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(bodyForLangflow),
+  });
 
   const data = await response.json();
   console.log(data);
@@ -144,8 +147,23 @@ router.post("/langflow", authenticateToken, async (req, res) => {
     data,
   };
 
-  console.log(JSON.stringify(endpointResponse, null, 2));
+  // console.log(JSON.stringify(endpointResponse, null, 2));
   return res.json(endpointResponse);
 });
+
+// GET /chat/conversation/:conversationId
+router.get(
+  "/conversation/:conversationId",
+  authenticateToken,
+  async (req, res) => {
+    const { conversationId } = req.params;
+    const user = req.user;
+    const conversationMessagesArray = await Message.findAll({
+      where: { conversationId },
+      attributes: ["role", "content"],
+    });
+    return res.json({ messageHistoryArray: conversationMessagesArray });
+  }
+);
 
 module.exports = router;
